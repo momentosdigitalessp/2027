@@ -558,6 +558,15 @@ html.adaptive-letter #celebration .greeting p{
 html.adaptive-letter #celebration .greeting h2{overflow-wrap:anywhere}
 html.adaptive-letter #celebration .brand{padding-bottom:5px}
 </style>
+<style id="mdsp-envelope-reflection">
+/* Personal Moments: reflejo cinematográfico visible del sobre cerrado. */
+.four-fold .shimmer{inset:2px;z-index:10;border-radius:7px;mix-blend-mode:normal;pointer-events:none;opacity:1;visibility:visible;transform:translateZ(3px);transition:opacity .18s}
+.four-fold .shimmer:after{width:42%;height:182%;top:-41%;left:-78%;background:linear-gradient(90deg,transparent 0%,rgba(255,215,139,.05) 12%,rgba(255,228,166,.28) 35%,rgba(255,241,198,.62) 45%,rgba(255,255,242,.94) 50%,rgba(255,237,185,.54) 55%,rgba(255,214,130,.18) 69%,transparent 100%);transform:skewX(-24deg);animation:personalEnvelopeReflection 3.8s -.55s ease-in-out infinite!important}
+@keyframes personalEnvelopeReflection{0%{left:-78%;opacity:0}7%{opacity:1}48%{left:138%;opacity:1}54%,100%{left:138%;opacity:0}}
+.four-fold.opening .shimmer{opacity:0!important;visibility:hidden!important}
+.four-fold.opening .shimmer:after{animation:none!important}
+@media(prefers-reduced-motion:reduce){.four-fold .shimmer:after{animation-duration:6s!important;animation-iteration-count:infinite!important}}
+</style>
 </head>
 <body>
 <div class="backdrop"></div><canvas id="fx" aria-hidden="true"></canvas><div class="frame"></div>
