@@ -531,6 +531,13 @@ body.deep-entry #landing{will-change:transform;transition:none!important;pointer
 #tunnelWorld{perspective-origin:calc(50% + var(--entry-x,0px)) calc(46% + var(--entry-y,0px))}
 #tunnelWorld .tunnel-ring,#tunnelWorld .tunnel-memory{left:calc(50% + var(--entry-x,0px));top:calc(46% + var(--entry-y,0px))}
 #identityOverlay{z-index:95}#identityOverlay[hidden]{display:none!important}.identity-card{text-align:center;max-width:410px;width:min(92vw,410px);max-height:90dvh;overflow:auto;padding:clamp(20px,5vw,34px)!important}.identity-seal{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 12px;border-radius:50%;border:2px solid #f9de9c;background:radial-gradient(circle at 30% 25%,#fff1b5,#d3a65a 65%,#936b32);box-shadow:0 4px #8e642c,0 9px 18px #0006;color:#4e3211;font:bold 23px Georgia,serif}.identity-card label{display:block;text-align:left;color:#e7c987;font-size:12px;margin:14px 0 6px}.identity-card input{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid #c4a56a;background:#071321;color:#fff7e7;box-sizing:border-box}.identity-card .identity-note{font-size:11px!important;color:#c5d1df!important;line-height:1.45}.identity-card .btn,.identity-card .secondary{width:100%;margin:7px 0 0;min-height:42px}.identity-card .secondary{box-shadow:none}
+/* Personal Moments: reflejo cinematográfico del sobre cerrado. */
+.four-fold .shimmer{inset:2px;z-index:9;border-radius:7px;mix-blend-mode:screen;pointer-events:none;opacity:1;transition:opacity .18s}
+.four-fold .shimmer:after{width:44%;height:170%;top:-35%;left:-76%;background:linear-gradient(90deg,transparent 0%,rgba(255,218,142,.10) 22%,rgba(255,233,179,.33) 43%,rgba(255,250,222,.74) 50%,rgba(255,236,185,.32) 57%,rgba(255,218,142,.09) 78%,transparent 100%);transform:skewX(-23deg);animation:personalEnvelopeReflection 4.8s ease-in-out infinite}
+@keyframes personalEnvelopeReflection{0%,5%{left:-76%;opacity:0}12%{opacity:1}40%{left:132%;opacity:1}47%,100%{left:132%;opacity:0}}
+.four-fold.opening .shimmer{opacity:0;visibility:hidden}
+.four-fold.opening .shimmer:after{animation:none}
+@media(prefers-reduced-motion:reduce){.four-fold .shimmer{display:none}}
 </style>
 <style id="adaptive-final-letter">
 html.final-fixed.adaptive-letter,html.final-fixed.adaptive-letter body{touch-action:pan-y!important}
