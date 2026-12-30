@@ -569,7 +569,11 @@ html.adaptive-letter #celebration .brand{padding-bottom:5px}
 #celebration.has-group-reply #replyWhatsApp[hidden]{display:none!important}
 /* Existing auto-fit chooses scrolling for long letters rather than compressing text. */
 html.adaptive-letter #celebration.has-group-reply .celebration-fit{padding-bottom:10px;box-sizing:border-box}
-</style></head>
+</style><style id="personal-spacing">#celebration.has-personal-spacing .greeting{flex:none}
+#celebration.has-personal-spacing .actions{position:relative;z-index:7;margin-top:clamp(34px,5svh,46px)!important;gap:12px!important;row-gap:12px!important;flex-shrink:0;max-width:100%}
+#celebration.has-personal-spacing .actions .btn,#celebration.has-personal-spacing .actions .secondary{min-height:42px;max-width:100%;white-space:normal;line-height:1.2}
+#celebration.has-personal-spacing .brand{margin-top:24px!important}
+html.adaptive-letter #celebration.has-personal-spacing .celebration-fit{padding-bottom:10px;box-sizing:border-box}</style></head>
 <body>
 <div class="backdrop"></div><canvas id="fx" aria-hidden="true"></canvas><div class="frame"></div>
 <div class="toolbar"><button class="iconbtn" id="sound" aria-label="Activar sonido" title="Activar sonido">♫</button><button class="iconbtn" id="fullscreen" aria-label="Pantalla completa" title="Pantalla completa">⛶</button></div>
@@ -999,7 +1003,7 @@ function tick(){if(opening||celebrating)return;let sec=remaining();const vals=[M
 let identifyOnOpen=false,identityAnswered=false,identityName='',replyNumber='';
 function configureReply(number){replyNumber=typeof number==='string'&&/^593[0-9]{9}$/.test(number)?number:'';updateReplyLink()}
 function updateReplyLink(){const b=$('replyWhatsApp');b.hidden=!replyNumber;$('celebration').classList.toggle('has-group-reply',!!replyNumber);if(replyNumber){const greeting='¡Feliz Año Nuevo, Stalin Paul! 🥳🥂';b.href='https://wa.me/'+replyNumber+'?text='+encodeURIComponent(greeting)}else b.removeAttribute('href')}
-function configureIdentity(enabled){identifyOnOpen=enabled===true;resetIdentity()}
+function configureIdentity(enabled){identifyOnOpen=enabled===true;$('celebration').classList.toggle('has-personal-spacing',!identifyOnOpen);resetIdentity()}
 function resetIdentity(){identityAnswered=false;identityName='';$('identityOverlay').hidden=true;$('identityInput').value='';$('identityInput').setCustomValidity('');$('identityError').hidden=true;updateReplyLink()}
 function askIdentity(){if(!$('identityOverlay').hidden)return;$('identityOverlay').hidden=false;$('landing').inert=true;$('identityInput').focus()}
 function finishIdentity(name){if(identityAnswered||opening||celebrating)return;const entered=String(name||'').trim().replace(/\s+/g,' ').slice(0,65);if(!entered){$('identityError').hidden=false;$('identityInput').focus();return;}identityName=entered;identityAnswered=true;$('identityError').hidden=true;$('identityInput').blur();$('identityOverlay').hidden=true;$('landing').inert=false;$('greetTitle').textContent='¡Feliz 2027, '+identityName+'!';updateReplyLink();openLetter()}
