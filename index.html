@@ -669,7 +669,7 @@ let activeGreeting={...demoGreeting},recipientView=false;
 function cleanText(v,max){return typeof v==='string'?v.trim().slice(0,max):''}
 function initials(v){return v.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'SP'}
 function setGreeting(g){document.documentElement.classList.remove('adaptive-letter');
-const title=cleanText(g.title,100)||demoGreeting.title,first=cleanText(g.first,900)||demoGreeting.first,second=cleanText(g.second,900),sender=cleanText(g.sender,65)||demoGreeting.sender;
+const title=cleanText(g.title,100)||demoGreeting.title,first=cleanText(g.first,5000)||demoGreeting.first,second=cleanText(g.second,900),sender=cleanText(g.sender,65)||demoGreeting.sender;
 $('greetTitle').textContent=title;$('greet1').textContent=first;$('greet2').textContent=second;$('greet2').hidden=!second;$('sender').textContent=sender;$('waitSender').textContent=sender;$('letterCrest').textContent=initials(sender);
 }
 function makeGreeting(name,message,sender){return{title:name?'Para '+name:demoGreeting.title,first:message||demoGreeting.first,second:message?'':demoGreeting.second,sender:sender||demoGreeting.sender,name};}
